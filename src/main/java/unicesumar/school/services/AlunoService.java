@@ -21,8 +21,24 @@ public class AlunoService {
         return alunoRepository.findAll();
     }
 
+    public AlunoModel buscarPorId(Long id) {
+        return alunoRepository.findById(id).get();
+    }
+
     public void deletarAluno(Long id) {
         alunoRepository.deleteById(id);
+    }
+
+    public AlunoModel atualizarAluno(Long id, AlunoModel newAluno) {
+        AlunoModel aluno = alunoRepository.findById(id).get();
+        if (newAluno.getNome() != null)
+            aluno.setNome(newAluno.getNome());
+        if (newAluno.getMatricula() != null)
+            aluno.setMatricula(newAluno.getMatricula());
+        if (newAluno.getEmail() != null)
+            aluno.setEmail(newAluno.getEmail());
+
+        return alunoRepository.save(aluno);
     }
 
 }

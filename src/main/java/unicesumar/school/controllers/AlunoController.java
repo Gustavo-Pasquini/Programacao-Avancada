@@ -24,6 +24,16 @@ public class AlunoController {
         return alunoService.buscarTodosAlunos();
     }
 
+    @GetMapping("/{id}")
+    public AlunoModel buscarPorId(@PathVariable Long id) {
+        return alunoService.buscarPorId(id);
+    }
+
+    @PutMapping("/{id}")
+    public AlunoModel atualizarAluno(@PathVariable Long id, @RequestBody AlunoModel newAluno) {
+        return alunoService.atualizarAluno(id, newAluno);
+    }
+
     @DeleteMapping("/{id}")
     public void deletarAluno(@PathVariable Long id) {
         alunoService.deletarAluno(id);
